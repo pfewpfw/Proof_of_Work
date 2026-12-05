@@ -89,7 +89,7 @@ public sealed class UtkevichSolver : IPowSolver
     private static (ulong Nonce, long Attempts) SolveChallenge(string seed, int taskId,
         int difficultyBits, CancellationToken cancellationToken, PowTelemetry? telemetry, int lane)
     {
-        // ВНИМАНИЕ: Убраны пробелы вокруг разделителей, как требует задание!
+        
         byte[] prefix = Encoding.UTF8.GetBytes($"BSU-POW-1|{seed}|{taskId}|");
         Span<byte> message = stackalloc byte[prefix.Length + 20];
         prefix.AsSpan().CopyTo(message);
@@ -102,7 +102,7 @@ public sealed class UtkevichSolver : IPowSolver
         {
             for (ulong nonce = 0; nonce < ulong.MaxValue; nonce++)
             {
-                // Проверка отмены раз в 512 итераций (оптимально для производительности)
+                // Проверка отмены раз в 512 итераций 
                 if ((nonce & 511UL) == 0) cancellationToken.ThrowIfCancellationRequested();
 
                 if (!Utf8Formatter.TryFormat(nonce, message[prefix.Length..], out int digits))
